@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SudokuPad リプレイの無操作時間カット</title>
+    <link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <style>
+      main { max-width: 46rem; font-variant-numeric: tabular-nums; }
+      h1 { text-wrap: balance; }
+      .picker { border: 2px dashed #7097ce; cursor: pointer; }
+      .picker:hover, .picker:focus-within, .picker.drag { background: #e7f1ff; border-color: #084298; }
+      .picker:focus-within { outline: 3px solid #084298; }
+      .table-responsive { max-height: 40vh; }
+      .table tr:has(:checked) td { background: #eff6ff; }
+      .table label { cursor: pointer; display: block; }
+      .form-check-input { border-color: #687787; }
+    </style>
+    <script type="module" src="/src/web.ts"></script>
+  </head>
+  <body>
+    <main class="mx-auto px-3 py-5">
+      <h1 class="h3 fw-bold d-flex align-items-center gap-3 mb-4">
+        <svg width="42" height="42" viewBox="0 0 42 42" class="text-primary flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2" y="2" width="38" height="38" rx="4"/><path d="M15 2v38M27 2v38M2 15h38M2 27h38"/>
+          <path d="M6 6h5v5H6zM31 18h5v6h-5zM18 31h6v5h-6z" fill="currentColor"/>
+        </svg>
+        SudokuPad リプレイの無操作時間カット
+      </h1>
+      <label class="picker rounded-3 text-center p-4 w-100 text-break" id="picker">
+        <input class="visually-hidden" type="file" id="file" accept=".replay,.json">
+        <span class="d-block text-primary-emphasis fw-semibold" id="filename">.replay ファイルをドロップ</span>
+        <span class="btn btn-outline-primary mt-3">ファイルを選択</span>
+      </label>
+      <p class="small text-body-secondary mt-2 mb-4">ファイルは外部に送信されません。</p>
+      <div class="d-flex align-items-center gap-2 flex-wrap mb-3">
+        <label for="minutes" class="fw-semibold">無操作時間</label>
+        <input type="number" class="form-control text-end" style="width: 6rem" id="minutes" min="1" value="60" required>
+        <span>分以上</span>
+      </div>
+      <p id="status" role="status"></p>
+      <section id="preview" hidden>
+        <div class="table-responsive">
+          <table class="table align-middle text-end mb-0">
+            <thead class="table-light sticky-top">
+              <tr><th class="text-start"><label><input id="all" class="form-check-input me-1" type="checkbox">全選択</label></th><th>開始時刻</th><th>無操作時間</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mt-4">
+          <div class="d-flex gap-4" aria-live="polite">
+            <div>変更前<strong class="d-block fs-5" id="before"></strong></div>
+            <div>変更後<strong class="d-block fs-5 text-primary-emphasis" id="after"></strong></div>
+          </div>
+          <button class="btn btn-primary py-2" id="save">編集済みファイルを保存</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
